@@ -6,12 +6,10 @@ import os
 templates = ["По умолчанию", "XDXD"]
 template_index = 0
 
-# Очистка консоли
-def clear():
+def clear(): # Очистка консоли
     os.system('cls' if os.name == 'nt' else 'clear')
 
-# Меню
-def menu():
+def menu(): # Меню
     clear()
 
     print("***Autotyper by crytellqqe***")
@@ -35,7 +33,11 @@ def text_w():
 
     global template_index
 
-    print(f"Выберите шаблон от {1} до {10}")
+    print(f"Выберите шаблон:")
+    print("")
+    print("Ваши шаблоны:")
+    print("")
+    show_templates()
     print("")
     
     template_index = int(input()) - 1

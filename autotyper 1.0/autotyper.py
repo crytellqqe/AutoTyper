@@ -5,7 +5,7 @@ import keyboard
 menu()
 
 # Горячие клавиши
-keyboard.add_hotkey('f9', template_choice)
+keyboard.add_hotkey('ctrl + f9', template_choice)
 keyboard.add_hotkey('f10', f10_templates)
 keyboard.add_hotkey('ctrl + f10', template_management)
 keyboard.add_hotkey('f7', typer)

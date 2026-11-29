@@ -133,7 +133,6 @@ def template_management(): # Функция для управления шабл
 
         if choice == "меню":
                 menu()
-                
                 return
 
         elif choice == "добавить":
@@ -153,7 +152,6 @@ def template_management(): # Функция для управления шабл
 
                 if template_text.lower() == "меню":
                     menu()
-                    
                     return
 
                 clear()
@@ -166,34 +164,30 @@ def template_management(): # Функция для управления шабл
                 print("На какое место его поставить?")
                 print("")
 
-                index_management = input()
-
                 while True:
+                    index_management = input()
+
                     if index_management.lower() == "меню":
                         menu()
-
                         return
+                    
+                    try:
+                        index_management = int(index_management) - 1
 
-                    else:
-                        try:
-                            index_management = int(index_management) - 1
+                    except ValueError:
+                        clear()
 
-                            break
-
-                        except ValueError:
-                            clear()
-
-                            print("Чтобы вернуться в меню, введите: меню")
-                            print("")
-                            print("Ваши шаблоны:")
-                            print("")
-                            show_templates()
-                            print("")
-                            print("Вы ввели не число!")
-                            print("Так на какое место его поставить?")
-                            print("")
-                            
-                            index_management = input()
+                        print("Чтобы вернуться в меню, введите: меню")
+                        print("")
+                        print("Ваши шаблоны:")
+                        print("")
+                        show_templates()
+                        print("")
+                        print("Вы ввели не число!")
+                        print("Так на какое место его поставить?")
+                        print("")
+                        
+                        index_management = input()
 
                     templates.insert(index_management, template_text)
 
@@ -208,8 +202,8 @@ def template_management(): # Функция для управления шабл
                     anything = input().lower()
                     if anything == "меню":
                         menu()
-
                         return
+                    break
 
         elif choice == "удалить":
             while True:

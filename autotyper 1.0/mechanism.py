@@ -174,6 +174,8 @@ def template_management(): # Функция для управления шабл
                     try:
                         index_management = int(index_management) - 1
 
+                        break
+
                     except ValueError:
                         clear()
 
@@ -186,24 +188,21 @@ def template_management(): # Функция для управления шабл
                         print("Вы ввели не число!")
                         print("Так на какое место его поставить?")
                         print("")
-                        
-                        index_management = input()
 
-                    templates.insert(index_management, template_text)
+                templates.insert(index_management, template_text)
 
-                    clear()
-                    print("Ваши обновленные шаблоны:")
-                    print("")
-                    show_templates()
-                    print("")
-                    print("Вернуться в меню или добавить еще один? меню/что угодно")
-                    print("")
+                clear()
+                print("Ваши обновленные шаблоны:")
+                print("")
+                show_templates()
+                print("")
+                print("Вернуться в меню или добавить еще один? меню/что угодно")
+                print("")
 
-                    anything = input().lower()
-                    if anything == "меню":
-                        menu()
-                        return
-                    break
+                anything = input().lower()
+                if anything == "меню":
+                    menu()
+                    return
 
         elif choice == "удалить":
             while True:

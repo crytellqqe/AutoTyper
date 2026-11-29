@@ -1,4 +1,7 @@
-from mechanism import menu, template_choice, f10_templates, template_management, typer, typer_scr
+from mechanism import (
+    menu, template_choice, f10_templates,
+    template_management, typer, typer_scr
+)
 import keyboard
 
 # Запуск скрипта

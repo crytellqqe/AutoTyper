@@ -27,6 +27,38 @@ def menu(): # Меню
     print("ALT + DEL для завершения программы")
     print("")
 
+def show_templates(): # Вывод шаблонов
+    for i, items in enumerate(templates, start=1):
+        print(i, items)
+
+def f10_templates(): # Показать какие шаблоны есть
+    clear()
+
+    print("Шаблоны:")
+    print("")
+    show_templates()
+    print("")
+    print("Чтобы вернуться в меню, введите: меню")
+    print("")
+
+    while True:
+        anything = input()
+
+        if anything == "меню":
+            menu()
+
+            return
+
+        else:
+            clear()
+
+            show_templates()
+            print("")
+            print("Неверный ввод, попробуйте еще раз")
+            print("")
+            print("Чтобы вернуться в меню, введите: меню")
+            print("")
+
 def template_choice(): # Функция для выбора шаблона из списка
     clear()
 
@@ -40,7 +72,7 @@ def template_choice(): # Функция для выбора шаблона из 
     print("")
     print("Выберите шаблон:")
     print("")
-    
+
     template_index = input()
 
     while True:
@@ -85,40 +117,7 @@ def template_choice(): # Функция для выбора шаблона из 
 
                 template_index = input()
 
-def show_templates(): # Вывод шаблонов
-    for i, items in enumerate(templates, start=1):
-        print(i, items)
-
-def f10_templates():
-    clear()
-
-    print("Шаблоны:")
-    print("")
-    show_templates()
-    print("")
-    print("Чтобы вернуться в меню, введите: меню")
-    print("")
-
-    while True:
-        anything = input()
-
-        if anything == "меню":
-            menu()
-
-            return
-
-        else:
-            clear()
-
-            show_templates()
-            print("")
-            print("Неверный ввод, попробуйте еще раз")
-            print("")
-            print("Чтобы вернуться в меню, введите: меню")
-            print("")
-
-# Функция для добавления и удаления шаблонов
-def template_management():
+def template_management(): # Функция для управления шаблонами (добавление, удаление, перемещение)
     clear()
     
     global index_management, templates
@@ -304,15 +303,13 @@ def template_management():
             
             choice = input().lower()
 
-# Функция для печати один раз
-def typer():
+def typer(): # Функция для печати один раз
     time.sleep(0.05)
 
     keyboard.write(templates[template_index], delay=0.025)
     keyboard.press_and_release('enter')
 
-# Функция для печати без остановки (по кругу)
-def typer_scr():
+def typer_scr(): # Функция для печати без остановки (по кругу)
     while True:
         time.sleep(0.05)
 

@@ -17,7 +17,7 @@ def menu(): # Меню
     print("")
     print(f"Выбранный шаблон: {templates[template_index]}")
     print("")
-    print("Выбрать шаблон: F9")
+    print("Выбрать шаблон: CTRL + F9")
     print("Вывести список шаблонов: F10")
     print("Добавить/удалить шаблон: CTRL + F10")
     print("")
@@ -27,25 +27,65 @@ def menu(): # Меню
     print("ALT + DEL для завершения программы")
     print("")
 
-# Функция для выбора шаблона из списка
-def text_w():
+def template_choice(): # Функция для выбора шаблона из списка
     clear()
 
     global template_index
 
-    print(f"Выберите шаблон:")
+    print("Чтобы вернуться в меню, введите: меню")
     print("")
     print("Ваши шаблоны:")
     print("")
     show_templates()
     print("")
+    print("Выберите шаблон:")
+    print("")
     
-    template_index = int(input()) - 1
+    template_index = input()
 
-    menu()
+    while True:
+        if template_index.lower() == "меню":
+                menu()
+                return
 
-# Вывод шаблонов
-def show_templates():
+        else:
+            try:
+                template_index = int(template_index) - 1
+
+                menu()
+                return
+
+            except ValueError:
+                clear()
+
+                print("Чтобы вернуться в меню, введите: меню")
+                print("")
+                print("Ваши шаблоны:")
+                print("")
+                show_templates()
+                print("")
+                print("Введено не число!")
+                print("Попробуйте еще раз")
+                print("")
+
+                template_index = input()
+
+            except IndexError:
+                clear()
+
+                print("Чтобы вернуться в меню, введите: меню")
+                print("")
+                print("Ваши шаблоны:")
+                print("")
+                show_templates()
+                print("")
+                print("Шаблона под этим номером нет")
+                print("Попробуйте еще раз")
+                print("")
+
+                template_index = input()
+
+def show_templates(): # Вывод шаблонов
     for i, items in enumerate(templates, start=1):
         print(i, items)
 
@@ -175,6 +215,7 @@ def template_management():
 
         elif choice == "удалить":
             while True:
+
                 clear()
 
                 print("Чтобы вернуться в меню, введите: меню")
@@ -189,6 +230,7 @@ def template_management():
                 index_management = input()
 
                 while True:
+
                     if index_management.lower() == "меню":
                         menu()
 

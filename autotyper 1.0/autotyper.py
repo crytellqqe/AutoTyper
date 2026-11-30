@@ -1,4 +1,4 @@
-from mechanism import (
+from functions.mechanism import (
     menu, template_choice, f10_templates,
     template_management, typer, typer_scr
 )

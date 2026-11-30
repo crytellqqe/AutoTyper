@@ -1,7 +1,9 @@
-from functions.mechanism import (
+from functions.main_func import (
     menu, template_choice, f10_templates,
-    template_management, typer, typer_scr
+    template_management
 )
+from functions.typer import typer, typer_scr
+
 import keyboard
 
 # Запуск скрипта

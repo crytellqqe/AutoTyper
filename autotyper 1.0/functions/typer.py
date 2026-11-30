@@ -1,4 +1,4 @@
-from functions.main_func import templates, template_index
+from functions.menus import templates, template_index
 import time
 import keyboard
 

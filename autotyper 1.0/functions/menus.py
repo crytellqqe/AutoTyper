@@ -1,12 +1,9 @@
-import time
-import keyboard
-import os
+from functions.options import ( # Импорты
+    clear, show_templates
+)
 
 templates = ["По умолчанию", "XDXD"] # Переменная список для шаблонов
 template_index = 0 # Переменная, хранящая индекс для печатания выбранного шаблона
-
-def clear(): # Очистка консоли
-    os.system('cls' if os.name == 'nt' else 'clear')
 
 def menu(): # Меню
     clear()
@@ -25,10 +22,6 @@ def menu(): # Меню
     print("")
     print("ALT + DEL для завершения программы")
     print("")
-
-def show_templates(): # Вывод шаблонов
-    for i, items in enumerate(templates, start=1):
-        print(i, items)
 
 def f10_templates(): # Показать какие шаблоны есть
     clear()

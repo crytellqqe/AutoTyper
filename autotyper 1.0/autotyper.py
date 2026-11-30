@@ -1,4 +1,4 @@
-from functions.main_func import (
+from functions.menus import (
     menu, template_choice, f10_templates,
     template_management
 )

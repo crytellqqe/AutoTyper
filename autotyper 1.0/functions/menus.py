@@ -1,9 +1,13 @@
 from functions.options import ( # Импорты
-    clear, show_templates
+    clear
 )
 
 templates = ["По умолчанию", "XDXD"] # Переменная список для шаблонов
 template_index = 0 # Переменная, хранящая индекс для печатания выбранного шаблона
+
+def show_templates(): # Вывод шаблонов
+    for i, items in enumerate(templates, start=1):
+        print(i, items)
 
 def menu(): # Меню
     clear()

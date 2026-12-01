@@ -276,18 +276,18 @@ def template_management(): # Функция для управления шабл
                     return
 
         elif choice == "переместить":
-            clear()
-
-            print("Чтобы вернуться в меню, введите: меню")
-            print("")
-            print("Ваши шаблоны:")
-            print("")
-            show_templates()
-            print("")
-            print("Какой шаблон и куда вы хотите переместить?")
-            print("")
-
             while True:
+                clear()
+                
+                print("Чтобы вернуться в меню, введите: меню")
+                print("")
+                print("Ваши шаблоны:")
+                print("")
+                show_templates()
+                print("")
+                print("Какой шаблон и куда вы хотите переместить?")
+                print("")
+                
                 index_move = input("Какой? ")
                 index_place = input("Куда? ")
 
@@ -306,6 +306,11 @@ def template_management(): # Функция для управления шабл
                     moved_template = templates.pop(index_move)
                     templates.insert(index_place, moved_template)
 
+                    clear()
+                    print("Обновленные шаблоны:")
+                    print("")
+                    show_templates()
+                    print("")
                     print("Переместить еще шаблоны или выйти в меню? меню/что угодно")
                     anything = input()
                     if anything == "меню":

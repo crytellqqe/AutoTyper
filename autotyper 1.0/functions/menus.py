@@ -289,66 +289,84 @@ def template_management(): # Функция для управления шабл
                 print("")
                 
                 index_move = input("Какой? ")
-                index_place = input("Куда? ")
-
                 if index_move == "меню":
                     menu()
                     return
-                
+                index_place = input("Куда? ")
                 if index_place == "меню":
                     menu()
                     return
 
-                try:
-                    index_move = int(index_move) - 1
-                    index_place = int(index_place) - 1
+                while True:
+                    try:
+                        index_move = int(index_move) - 1
+                        index_place = int(index_place) - 1
 
-                    moved_template = templates.pop(index_move)
-                    templates.insert(index_place, moved_template)
+                        moved_template = templates.pop(index_move)
+                        templates.insert(index_place, moved_template)
 
-                    clear()
-                    print("Обновленные шаблоны:")
-                    print("")
-                    show_templates()
-                    print("")
-                    print("Переместить еще шаблоны или выйти в меню? меню/что угодно")
-                    anything = input()
-                    if anything == "меню":
-                        menu()
-                        return
+                        clear()
+                        print("Обновленные шаблоны:")
+                        print("")
+                        show_templates()
+                        print("")
+                        print("Переместить еще шаблоны или выйти в меню? меню/что угодно")
+                        anything = input()
+                        if anything == "меню":
+                            menu()
+                            return
+                        break
 
-                except IndexError:
-                    clear()
+                    except IndexError:
+                        clear()
 
-                    print("Чтобы вернуться в меню, введите: меню")
-                    print("")
-                    print("Ваши шаблоны:")
-                    print("")
-                    show_templates()
-                    print("")
-                    print("Нет шаблонов под этим номером!")
-                    print("Какой шаблон и куда вы хотите переместить?")
-                    print("")
+                        print("Чтобы вернуться в меню, введите: меню")
+                        print("")
+                        print("Ваши шаблоны:")
+                        print("")
+                        show_templates()
+                        print("")
+                        print("Нет шаблонов под этим номером!")
+                        print("Какой шаблон и куда вы хотите переместить?")
+                        print("")
 
-                except ValueError:
-                    clear()
-                    
-                    print("Чтобы вернуться в меню, введите: меню")
-                    print("")
-                    print("Ваши шаблоны:")
-                    print("")
-                    show_templates()
-                    print("")
-                    print("Вы ввели не число!")
-                    print("Какой шаблон и куда вы хотите переместить?")
-                    print("")
+                        index_move = input("Какой? ")
+                        if index_move == "меню":
+                            menu()
+                            return
+                        index_place = input("Куда? ")
+                        if index_place == "меню":
+                            menu()
+                            return
+
+                    except ValueError:
+                        clear()
+                        
+                        print("Чтобы вернуться в меню, введите: меню")
+                        print("")
+                        print("Ваши шаблоны:")
+                        print("")
+                        show_templates()
+                        print("")
+                        print("Вы ввели не число!")
+                        print("Какой шаблон и куда вы хотите переместить?")
+                        print("")
+
+                        index_move = input("Какой? ")
+                        if index_move == "меню":
+                            menu()
+                            return
+                        index_place = input("Куда? ")
+                        if index_place == "меню":
+                            menu()
+                            return
 
         else:
             print("Чтобы вернуться в меню, введите: меню")
             print("")
-            print("Добавить, удалить или переместить шаблон? Добавить/Удалить/Переместить")
-            print("")
             print("Неверный ввод, попробуйте еще раз")
             print("")
-            
+            print("Добавить, удалить или переместить шаблон? Добавить/Удалить/Переместить")
+            print("")
+
             choice = input().lower()

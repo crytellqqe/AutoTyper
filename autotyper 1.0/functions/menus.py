@@ -278,9 +278,65 @@ def template_management(): # Функция для управления шабл
         elif choice == "переместить":
             clear()
 
+            print("Чтобы вернуться в меню, введите: меню")
+            print("")
+            print("Ваши шаблоны:")
+            print("")
+            show_templates()
+            print("")
             print("Какой шаблон и куда вы хотите переместить?")
+            print("")
 
-            break
+            while True:
+                index_move = input("Какой? ")
+                index_place = input("Куда? ")
+
+                if index_move == "меню":
+                    menu()
+                    return
+                
+                if index_place == "меню":
+                    menu()
+                    return
+
+                try:
+                    index_move = int(index_move) - 1
+                    index_place = int(index_place) - 1
+
+                    moved_template = templates.pop(index_move)
+                    templates.insert(index_place, moved_template)
+
+                    print("Переместить еще шаблоны или выйти в меню? меню/что угодно")
+                    anything = input()
+                    if anything == "меню":
+                        menu()
+                        return
+
+                except IndexError:
+                    clear()
+
+                    print("Чтобы вернуться в меню, введите: меню")
+                    print("")
+                    print("Ваши шаблоны:")
+                    print("")
+                    show_templates()
+                    print("")
+                    print("Нет шаблонов под этим номером!")
+                    print("Какой шаблон и куда вы хотите переместить?")
+                    print("")
+
+                except ValueError:
+                    clear()
+                    
+                    print("Чтобы вернуться в меню, введите: меню")
+                    print("")
+                    print("Ваши шаблоны:")
+                    print("")
+                    show_templates()
+                    print("")
+                    print("Вы ввели не число!")
+                    print("Какой шаблон и куда вы хотите переместить?")
+                    print("")
 
         else:
             print("Чтобы вернуться в меню, введите: меню")

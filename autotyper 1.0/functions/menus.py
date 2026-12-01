@@ -221,7 +221,6 @@ def template_management(): # Функция для управления шабл
 
                     if index_management.lower() == "меню":
                         menu()
-
                         return
 
                     else:

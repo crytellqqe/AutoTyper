@@ -301,6 +301,8 @@ def template_management(): # Функция для управления шабл
                     try:
                         index_move = int(index_move) - 1
                         index_place = int(index_place) - 1
+                        if index_move < 0 or index_place < 0:
+                            raise IndexError
 
                         moved_template = templates.pop(index_move)
                         templates.insert(index_place, moved_template)

@@ -3,7 +3,6 @@ from functions.menus import (
     template_management
 )
 from functions.typer import typer, typer_scr
-
 import keyboard
 
 # Запуск скрипта

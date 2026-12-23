@@ -44,11 +44,13 @@ def f10_templates(): # Показать какие шаблоны есть
         else:
             clear()
 
+            print("Чтобы вернуться в меню, введите: меню")
+            print("")
+            print("Шаблоны:")
+            print("")
             show_templates()
             print("")
             print("Неверный ввод, попробуйте еще раз")
-            print("")
-            print("Чтобы вернуться в меню, введите: меню")
             print("")
 
 def template_choice(): # Функция для выбора шаблона из списка
@@ -65,17 +67,17 @@ def template_choice(): # Функция для выбора шаблона из 
     print("Выберите шаблон:")
     print("")
 
-    template_index = input()
+    index = input()
 
     while True:
-        if template_index.lower() == "меню":
-                template_index = 0
+        if index.lower() == "меню":
                 menu()
                 return
 
         else:
             try:
-                template_index = int(template_index) - 1
+                index = int(index) - 1
+                template_index = index
 
                 menu()
                 return
@@ -93,7 +95,7 @@ def template_choice(): # Функция для выбора шаблона из 
                 print("Попробуйте еще раз")
                 print("")
 
-                template_index = input()
+                index = input()
 
             except IndexError:
                 clear()
@@ -108,16 +110,16 @@ def template_choice(): # Функция для выбора шаблона из 
                 print("Попробуйте еще раз")
                 print("")
 
-                template_index = input()
+                index = input()
 
 def template_management(): # Функция для управления шаблонами (добавление, удаление, перемещение)
     clear()
     
     global index_management, templates
-    
-    print("Добавить, удалить или переместить шаблон? Добавить/Удалить/Переместить")
-    print("")
+
     print("Чтобы вернуться в меню, введите: меню")
+    print("")
+    print("Добавить, удалить или переместить шаблон? Добавить/Удалить/Переместить")
     print("")
 
     choice = input().lower()

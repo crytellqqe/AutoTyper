@@ -1,7 +1,7 @@
 from functions.options import ( # Импорты
     clear, show_templates
 )
-from functions.templates import templates
+from datasets.templates import templates
 
 template_index = 0 # Переменная, хранящая индекс для печатания выбранного шаблона
 

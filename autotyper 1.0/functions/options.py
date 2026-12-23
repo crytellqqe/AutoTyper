@@ -1,5 +1,5 @@
 import os
-from functions.templates import templates
+from datasets.templates import templates
 
 def clear(): # Очистка консоли
     os.system('cls' if os.name == 'nt' else 'clear')

@@ -1,8 +1,8 @@
 from functions.options import ( # Импорты
     clear, show_templates
 )
+from functions.templates import templates
 
-templates = ["По умолчанию", "XDXD"] # Переменная список для шаблонов
 template_index = 0 # Переменная, хранящая индекс для печатания выбранного шаблона
 
 def menu(): # Меню

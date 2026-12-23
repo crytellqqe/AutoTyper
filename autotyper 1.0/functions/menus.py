@@ -26,13 +26,13 @@ def menu(): # Меню
 def f10_templates(): # Показать какие шаблоны есть
     clear()
 
+    print("Чтобы вернуться в меню, введите: меню")
+    print("")
     print("Шаблоны:")
     print("")
     show_templates()
     print("")
-    print("Чтобы вернуться в меню, введите: меню")
-    print("")
-
+    
     while True:
         anything = input()
 

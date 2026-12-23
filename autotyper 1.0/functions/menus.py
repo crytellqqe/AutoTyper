@@ -1,13 +1,9 @@
 from functions.options import ( # Импорты
-    clear
+    clear, show_templates
 )
 
 templates = ["По умолчанию", "XDXD"] # Переменная список для шаблонов
 template_index = 0 # Переменная, хранящая индекс для печатания выбранного шаблона
-
-def show_templates(): # Вывод шаблонов
-    for i, items in enumerate(templates, start=1):
-        print(i, items)
 
 def menu(): # Меню
     clear()
@@ -73,6 +69,7 @@ def template_choice(): # Функция для выбора шаблона из 
 
     while True:
         if template_index.lower() == "меню":
+                template_index = 0
                 menu()
                 return
 
